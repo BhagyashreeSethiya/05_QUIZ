@@ -1,0 +1,123 @@
+/* styles.css */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #121212;
+  color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  width: 400px;
+  padding: 20px;
+  background-color: #1e1e1e;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+span{
+  display: block;
+  text-align: right;
+}
+h1,
+h2 {
+  margin-bottom: 20px;
+}
+
+ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+li {
+  background-color: #333333;
+  padding: 12px 10px; /* increase vertical padding for breathing room */
+  margin-bottom: 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+li:hover {
+  background-color: #6200ea;
+}
+
+/* Visual state for the selected choice */
+li.selected {
+  background-color: #0d47a1; /* strong blue to indicate selection */
+  border: 2px solid #82b1ff;
+  box-shadow: 0 4px 10px rgba(13, 71, 161, 0.25);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Make selection visible for keyboard users */
+li:focus {
+  outline: 3px solid #90caf9;
+  outline-offset: 2px;
+}
+
+/* Add a subtle checkmark on the right for selected items */
+/* show checkmark on the left */
+li {
+  padding: 12px; /* simpler padding */
+  position: relative; /* for absolutely positioned check */
+  min-height: 48px;
+}
+
+/* left check area positioned absolutely so the label can be perfectly centered */
+.check {
+  /* hide the .check span (JS created) so we can render the check purely via CSS pseudo-element
+     This allows keeping the current JS unchanged while preventing duplicate glyphs */
+  display: none;
+}
+
+li.selected .check {
+  color: #bbdefb; /* visible checkmark when selected */
+}
+
+/* CSS-only checkmark: use pseudo-element so JS doesn't need to inject markup for the check */
+li.selected::before {
+  content: "✓";
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-weight: 700;
+  color: #bbdefb;
+}
+
+.choice-text {
+  display: block;
+  width: 100%;
+  text-align: center; /* center the label in the full li width */
+  white-space: normal; /* allow wrapping */
+}
+
+/* removed pseudo-element checkmark in favor of the .check element to avoid duplicate glyphs */
+
+button {
+  padding: 10px;
+  background-color: #6200ea;
+  border: none;
+  border-radius: 5px;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+button:hover {
+  background-color: #3700b3;
+}
+
+.hidden {
+  display: none;
+}
